@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## My Toolbox の開発ルール
+
+- 設計の前提と機能追加の手順は [docs/architecture.md](docs/architecture.md) を参照する。機能追加の際は既存のモジュール境界を確認し、必要なファイルとディレクトリだけを作る。
+- ルートと API の受付は `src/app` に置く。機能固有の UI と処理は `src/modules` に置き、Next.js への依存は Next.js が必要な箇所に絞る。
+- モジュールをまたぐ import には `@/modules` の公開入口を使う。内部実装を直接参照せず、循環依存を作らない。モジュールが管理するデータは、そのモジュールの公開操作を通じて更新する。
+- 汎用 UI と共通処理は機能モジュールに依存させない。ドメイン固有の処理は対応するモジュールで管理する。
+- 外部入力は受付時に実行時検証する。秘密情報を扱う処理とその公開入口はサーバー専用にし、秘密値をコミットしない。
+- TypeScript の strict 設定、既存の ESLint と Prettier の規約に従う。根拠のある変更に必要な依存と抽象化だけを導入する。
+- ビジネスルールは UI やフレームワークから独立してテストし、正常系・異常系・境界値を考慮する。主要な画面遷移は E2E で確認する。完了前に Lint、型チェック、書式チェック、単体テスト、本番ビルド、関連する E2E を実行する。
+- モジュール境界やデータ所有権、永続化などの重要な設計変更は、選択肢と利点・欠点を示して合意を取る。合意した判断は設計書へ反映する。
+- 完了報告には変更内容、設計判断と理由、検証結果、未確認事項を記載する。

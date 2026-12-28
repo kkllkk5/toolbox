@@ -1,6 +1,8 @@
 # My Toolbox
 
-日常で使う小さな Web ツールを追加しながら、アプリケーション設計を学ぶための個人プロジェクト。現在は開発環境と動作確認用のトップページを用意している。
+日常で使う小さな Web ツールを追加しながら、アプリケーション設計を学ぶための個人プロジェクト。現在は開発環境と テストツールの雛形を用意している。トップページから雛形を開ける。
+
+設計と機能の追加手順は [アーキテクチャ設計書](docs/architecture.md) を参照。
 
 ## セットアップ
 
@@ -21,7 +23,7 @@
 | `pnpm test`         | Vitest で単体テストを実行                                           |
 | `pnpm build`        | 本番用ビルドを生成                                                  |
 | `pnpm start`        | 生成済みの本番用ビルドで起動                                        |
-| `pnpm test:e2e`     | Playwright で Chromium を使い、トップページを確認                   |
+| `pnpm test:e2e`     | Playwright で Chromium でトップページと雛形への遷移を確認           |
 
 E2E を初めて実行する前に `pnpm exec playwright install chromium` を実行する。Linux でシステム依存ライブラリも必要な場合は `pnpm exec playwright install --with-deps chromium` を使う。E2E は生成済みのビルドを使うので、先に `pnpm build` を実行する。テスト中は Playwright が `127.0.0.1:3100` で本番サーバーを起動する。
 
