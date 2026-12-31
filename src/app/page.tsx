@@ -1,7 +1,6 @@
 import Link from "next/link";
 
 const upcomingTools = [
-  { name: "テストツール B", icon: "◷" },
   { name: "テストツール C", icon: "▦" },
   { name: "テストツール D", icon: "≡" },
   { name: "テストツール E", icon: "◎" },
@@ -10,6 +9,12 @@ const upcomingTools = [
 
 export default function Home() {
   const tools = [
+    {
+      name: "単曲VF計算",
+      icon: "∇",
+      description: "SOUND VOLTEX ∇ の譜面リザルトから単曲VFを計算します。",
+      href: "/tools/volforce",
+    },
     {
       name: "テストツール",
       icon: "✓",

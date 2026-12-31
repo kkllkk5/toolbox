@@ -7,7 +7,7 @@ test("トップページにアクセスできる", async ({ page }) => {
   await expect(heading).toHaveCSS("font-weight", "700");
   const tools = page.getByRole("list", { name: "ツール一覧" });
   await expect(tools.getByRole("listitem")).toHaveCount(6);
-  await expect(tools.getByRole("link")).toHaveCount(1);
+  await expect(tools.getByRole("link")).toHaveCount(2);
 
   for (const [width, columns] of [
     [390, 1],
