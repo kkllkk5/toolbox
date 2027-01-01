@@ -2,18 +2,10 @@
 
 import { useState, type FormEvent } from "react";
 import { maxScore } from "../calculate-volforce";
+import { clearMedals, isClearMedal, type ClearMedal } from "../clear-medals";
 
 const inputClassName =
   "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-700";
-
-const clearMedals = [
-  ["PUC", "PUC"],
-  ["UC", "UC"],
-  ["MXV", "MAXXIVE"],
-  ["EX", "EXCESSIVE"],
-  ["CLEAR", "EFFECTIVE"],
-  ["CRASH", "CRASH"],
-];
 
 type Calculation =
   | { status: "idle" | "pending" }
@@ -25,13 +17,13 @@ export function VolforceCalculator() {
     status: "idle",
   });
   const [score, setScore] = useState("");
-  const [clear, setClear] = useState("");
+  const [clear, setClear] = useState<ClearMedal | "">("");
   const isPuc = clear === "PUC";
   const pending = calculation.status === "pending";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (pending) return;
+    if (pending || !clear) return;
 
     const form = new FormData(event.currentTarget);
     setCalculation({ status: "pending" });
@@ -43,7 +35,7 @@ export function VolforceCalculator() {
         body: JSON.stringify({
           level: Number(form.get("level")),
           score: Number(form.get("score")),
-          clear: form.get("clear"),
+          clear,
         }),
       });
       const result: { vf?: unknown; error?: { message?: unknown } } =
@@ -148,13 +140,16 @@ export function VolforceCalculator() {
               name="clear"
               required
               value={clear}
-              onChange={(event) => setClear(event.target.value)}
+              onChange={(event) => {
+                const value = event.target.value;
+                setClear(isClearMedal(value) ? value : "");
+              }}
               className={inputClassName}
             >
               <option value="" disabled>
                 選択してください
               </option>
-              {clearMedals.map(([value, label]) => (
+              {Object.entries(clearMedals).map(([value, { label }]) => (
                 <option key={value} value={value}>
                   {label}
                 </option>

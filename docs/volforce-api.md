@@ -22,11 +22,11 @@ curl -sS http://localhost:3000/api/volforce \
 
 [Route Handler](../src/app/api/volforce/route.ts) がJSONを読み、[入力検証](../src/modules/sdvx/volforce/server.ts) の後に [計算関数](../src/modules/sdvx/volforce/calculate-volforce.ts) を呼ぶ。
 
-| JSON の入力      | 計算コードの変数                    | 上の入力例での処理                                    |
-| ---------------- | ----------------------------------- | ----------------------------------------------------- |
-| `level: 18.3`    | `levelTenths`                       | 10倍して整数の `183` として扱う                       |
-| `score: 9923042` | `score`、`gradeCoefficient`         | 満点に対する比率を使い、グレードSの係数 `1.05` を選ぶ |
-| `clear: "EX"`    | `clear`、`clearCoefficients[clear]` | EXCESSIVEの係数 `1.02` を選ぶ                         |
+| JSON の入力      | 計算コードの変数                          | 上の入力例での処理                                    |
+| ---------------- | ----------------------------------------- | ----------------------------------------------------- |
+| `level: 18.3`    | `levelTenths`                             | 10倍して整数の `183` として扱う                       |
+| `score: 9923042` | `score`、`gradeCoefficient`               | 満点に対する比率を使い、グレードSの係数 `1.05` を選ぶ |
+| `clear: "EX"`    | `clear`、`clearMedals[clear].coefficient` | EXCESSIVEの係数 `1.02` を選ぶ                         |
 
 `18.3 × (9,923,042 ÷ 10,000,000) × 1.05 × 1.02 × 20` の小数点以下を切り捨てて `388` を得る。その値を10で割り、単曲VFの `38.8` に換算する。コード内ではレベルと係数を整数で掛け合わせ、切り捨ての直前に分母で倍率を調整する。
 

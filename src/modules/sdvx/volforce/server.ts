@@ -1,10 +1,10 @@
 import {
   calculateChartVf,
-  clearCoefficients,
   levelScale,
   maxScore,
   type ChartInput,
 } from "./calculate-volforce";
+import { clearMedals, isClearMedal } from "./clear-medals";
 
 // 申告できる譜面レベルの範囲。小数の桁数はlevelScaleで検証する。
 const minChartLevel = 1;
@@ -17,10 +17,6 @@ type InputIssue = {
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
-}
-
-function isClear(value: unknown): value is ChartInput["clear"] {
-  return typeof value === "string" && Object.hasOwn(clearCoefficients, value);
 }
 
 function parseChart(value: unknown): ChartInput | InputIssue {
@@ -57,10 +53,10 @@ function parseChart(value: unknown): ChartInput | InputIssue {
     };
   }
 
-  if (!isClear(clear)) {
+  if (!isClearMedal(clear)) {
     return {
       field: "clear",
-      message: "PUC、UC、MXV、EX、CLEAR、CRASHのいずれかを指定してください。",
+      message: `${Object.keys(clearMedals).join("、")}のいずれかを指定してください。`,
     };
   }
 

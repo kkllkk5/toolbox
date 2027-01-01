@@ -1,3 +1,5 @@
+import { clearMedals, type ClearMedal } from "./clear-medals";
+
 // 通常スコアの満点。スコアを満点に対する比率に換算するときにも使う。
 export const maxScore = 10_000_000;
 // 譜面レベルの小数第1位を整数で保持する倍率。例としてLv18.3は183。
@@ -23,20 +25,10 @@ const grades = [
   { minScore: 6_500_000, coefficient: 82 }, // C
 ];
 
-// クリアメダルごとの係数（例としてEXの102は1.02）。
-export const clearCoefficients = {
-  PUC: 110,
-  UC: 106,
-  MXV: 104,
-  EX: 102,
-  CLEAR: 100,
-  CRASH: 50,
-} as const;
-
 export type ChartInput = {
   levelTenths: number;
   score: number;
-  clear: keyof typeof clearCoefficients;
+  clear: ClearMedal;
 };
 
 export function calculateChartVf({ levelTenths, score, clear }: ChartInput) {
@@ -49,7 +41,7 @@ export function calculateChartVf({ levelTenths, score, clear }: ChartInput) {
     (levelTenths *
       score *
       gradeCoefficient *
-      clearCoefficients[clear] *
+      clearMedals[clear].coefficient *
       forceMultiplier) /
       (maxScore * levelScale * coefficientScale ** 2),
   );
